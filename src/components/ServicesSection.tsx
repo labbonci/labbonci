@@ -1,32 +1,12 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Scissors, Recycle, Sparkles } from "lucide-react";
 
-const services = [
-  {
-    icon: Scissors,
-    title: "Textile Collage",
-    subtitle: "On Commission",
-    description:
-      "Custom textile collage pieces crafted from vintage fabrics, designed in collaboration with you to create something truly personal.",
-  },
-  {
-    icon: Recycle,
-    title: "Upcycling",
-    subtitle: "Vintage Garments",
-    description:
-      "Your beloved but worn garments transformed with new life through expert reworking, patching, and creative reconstruction.",
-  },
-  {
-    icon: Sparkles,
-    title: "Custom Pieces",
-    subtitle: "One-of-a-Kind",
-    description:
-      "Entirely unique handmade garments created from carefully curated vintage textiles, each piece an unrepeatable work of art.",
-  },
-];
+const icons = [Scissors, Recycle, Sparkles];
 
 const ServicesSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { lang, t } = useLanguage();
 
   return (
     <section id="services" className="py-24 md:py-32 bg-card grain-overlay">
@@ -37,35 +17,36 @@ const ServicesSection = () => {
         }`}
       >
         <div className="text-center mb-16 max-w-2xl mx-auto">
-          <p className="font-script text-lg text-primary mb-3">What We Do</p>
+          <p className="font-script text-lg text-primary mb-3">{t.services.label[lang]}</p>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Crafted with Intention
+            {t.services.title[lang]}
           </h2>
           <div className="section-divider mb-6" />
-          <p className="font-sans text-muted-foreground">
-            Every piece begins with a conversation and ends with a story.
-          </p>
+          <p className="font-sans text-muted-foreground">{t.services.subtitle[lang]}</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {services.map((service, i) => (
-            <div
-              key={service.title}
-              className="text-center p-8 border border-border/60 bg-background/50 hover:border-primary/30 transition-all duration-500 group"
-              style={{ transitionDelay: `${i * 150}ms` }}
-            >
-              <service.icon
-                size={28}
-                strokeWidth={1.2}
-                className="mx-auto mb-6 text-primary group-hover:text-secondary transition-colors duration-500"
-              />
-              <h3 className="font-serif text-xl mb-1 text-foreground">{service.title}</h3>
-              <p className="font-script text-sm text-primary mb-4">{service.subtitle}</p>
-              <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          ))}
+          {t.services.items.map((service, i) => {
+            const Icon = icons[i];
+            return (
+              <div
+                key={i}
+                className="text-center p-8 border border-border/60 bg-background/50 hover:border-primary/30 transition-all duration-500 group"
+                style={{ transitionDelay: `${i * 150}ms` }}
+              >
+                <Icon
+                  size={28}
+                  strokeWidth={1.2}
+                  className="mx-auto mb-6 text-primary group-hover:text-secondary transition-colors duration-500"
+                />
+                <h3 className="font-serif text-xl mb-1 text-foreground">{service.title[lang]}</h3>
+                <p className="font-script text-sm text-primary mb-4">{service.subtitle[lang]}</p>
+                <p className="font-sans text-sm text-muted-foreground leading-relaxed">
+                  {service.description[lang]}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

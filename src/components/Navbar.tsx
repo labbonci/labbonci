@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Collection", href: "#gallery" },
-  { label: "Sustainability", href: "#sustainability" },
-  { label: "Contact", href: "#contact" },
+const navKeys = [
+  { key: "about" as const, href: "#about" },
+  { key: "services" as const, href: "#services" },
+  { key: "collection" as const, href: "#gallery" },
+  { key: "sustainability" as const, href: "#sustainability" },
+  { key: "contact" as const, href: "#contact" },
 ];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -21,8 +23,7 @@ const Navbar = () => {
 
   const handleClick = (href: string) => {
     setIsMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -39,40 +40,57 @@ const Navbar = () => {
         </a>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <button
-                onClick={() => handleClick(link.href)}
-                className="font-sans text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-300"
-              >
-                {link.label}
-              </button>
-            </li>
+        <div className="hidden md:flex items-center gap-8">
+          {navKeys.map((link) => (
+            <button
+              key={link.href}
+              onClick={() => handleClick(link.href)}
+              className="font-sans text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors duration-300"
+            >
+              {t.nav[link.key][lang]}
+            </button>
           ))}
-        </ul>
+
+          {/* Language switcher */}
+          <button
+            onClick={() => setLang(lang === "en" ? "it" : "en")}
+            className="font-sans text-xs tracking-widest uppercase border border-border/60 px-3 py-1.5 text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all duration-300"
+            aria-label="Switch language"
+          >
+            {lang === "en" ? "IT" : "EN"}
+          </button>
+        </div>
 
         {/* Mobile toggle */}
-        <button
-          className="md:hidden text-foreground"
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex md:hidden items-center gap-3">
+          <button
+            onClick={() => setLang(lang === "en" ? "it" : "en")}
+            className="font-sans text-xs tracking-widest uppercase border border-border/60 px-2 py-1 text-muted-foreground"
+            aria-label="Switch language"
+          >
+            {lang === "en" ? "IT" : "EN"}
+          </button>
+          <button
+            className="text-foreground"
+            onClick={() => setIsMobileOpen(!isMobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
       {isMobileOpen && (
         <div className="md:hidden bg-background/98 backdrop-blur-md border-b border-border">
           <ul className="flex flex-col items-center gap-6 py-8">
-            {navLinks.map((link) => (
+            {navKeys.map((link) => (
               <li key={link.href}>
                 <button
                   onClick={() => handleClick(link.href)}
                   className="font-sans text-sm tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {link.label}
+                  {t.nav[link.key][lang]}
                 </button>
               </li>
             ))}

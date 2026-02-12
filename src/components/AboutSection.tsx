@@ -1,8 +1,10 @@
 import aboutImage from "@/assets/about.jpg";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const AboutSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { lang, t } = useLanguage();
 
   return (
     <section id="about" className="py-24 md:py-32 grain-overlay">
@@ -13,7 +15,6 @@ const AboutSection = () => {
         }`}
       >
         <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center max-w-6xl mx-auto">
-          {/* Image */}
           <div className="relative">
             <div className="aspect-[3/4] overflow-hidden">
               <img
@@ -26,30 +27,16 @@ const AboutSection = () => {
             <div className="absolute -bottom-4 -right-4 w-24 h-24 border border-primary/30" />
           </div>
 
-          {/* Text */}
           <div>
-            <p className="font-script text-lg text-primary mb-3">The Story</p>
+            <p className="font-script text-lg text-primary mb-3">{t.about.label[lang]}</p>
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-8 leading-tight">
-              Where Memory<br />Becomes Identity
+              {t.about.title1[lang]}<br />{t.about.title2[lang]}
             </h2>
             <div className="section-divider mb-8 !mx-0" />
             <div className="space-y-5 font-sans text-muted-foreground leading-relaxed">
-              <p>
-                In the heart of Arezzo, Agnese Bonci breathes new life into forgotten textiles. 
-                Each vintage garment carries a story — a whispered memory woven into its fibers — 
-                and Agnese listens.
-              </p>
-              <p>
-                Through the art of textile collage, she transforms discarded fabrics into 
-                one-of-a-kind pieces that honor the past while embracing the present. 
-                Every stitch is intentional, every layer a conversation between what was 
-                and what could be.
-              </p>
-              <p>
-                Lab. Bonci is more than a fashion label. It's a philosophy of care — 
-                a belief that beauty doesn't need to be created from nothing, 
-                but can be discovered in what already exists.
-              </p>
+              <p>{t.about.p1[lang]}</p>
+              <p>{t.about.p2[lang]}</p>
+              <p>{t.about.p3[lang]}</p>
             </div>
           </div>
         </div>
