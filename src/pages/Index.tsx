@@ -6,19 +6,22 @@ import GallerySection from "@/components/GallerySection";
 import SustainabilitySection from "@/components/SustainabilitySection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 
 const Index = () => {
   return (
-    <main className="min-h-screen">
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <ServicesSection />
-      <GallerySection />
-      <SustainabilitySection />
-      <ContactSection />
-      <Footer />
-    </main>
+    <LanguageProvider>
+      <main className="min-h-screen">
+        <Navbar />
+        <HeroSection />
+        <AboutSection />
+        <ServicesSection />
+        <GallerySection />
+        <SustainabilitySection />
+        <ContactSection />
+        <Footer />
+      </main>
+    </LanguageProvider>
   );
 };
 

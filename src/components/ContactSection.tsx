@@ -1,19 +1,21 @@
 import { useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 import { Instagram, MapPin, Mail } from "lucide-react";
 
 const ContactSection = () => {
   const { ref, isVisible } = useScrollReveal();
+  const { lang, t } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      toast.error("Please fill in all fields.");
+      toast.error(t.contact.errorEmpty[lang]);
       return;
     }
-    toast.success("Thank you! We'll be in touch soon.");
+    toast.success(t.contact.success[lang]);
     setForm({ name: "", email: "", message: "" });
   };
 
@@ -26,19 +28,18 @@ const ContactSection = () => {
         }`}
       >
         <div className="text-center mb-16">
-          <p className="font-script text-lg text-primary mb-3">Get in Touch</p>
+          <p className="font-script text-lg text-primary mb-3">{t.contact.label[lang]}</p>
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6">
-            Commission a Piece
+            {t.contact.title[lang]}
           </h2>
           <div className="section-divider" />
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 max-w-5xl mx-auto">
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label className="block font-sans text-xs tracking-widest uppercase text-muted-foreground mb-2">
-                Name
+                {t.contact.name[lang]}
               </label>
               <input
                 type="text"
@@ -50,7 +51,7 @@ const ContactSection = () => {
             </div>
             <div>
               <label className="block font-sans text-xs tracking-widest uppercase text-muted-foreground mb-2">
-                Email
+                {t.contact.email[lang]}
               </label>
               <input
                 type="email"
@@ -62,7 +63,7 @@ const ContactSection = () => {
             </div>
             <div>
               <label className="block font-sans text-xs tracking-widest uppercase text-muted-foreground mb-2">
-                Tell us about your project
+                {t.contact.messageLabel[lang]}
               </label>
               <textarea
                 value={form.message}
@@ -76,18 +77,17 @@ const ContactSection = () => {
               type="submit"
               className="border border-foreground/30 text-foreground px-8 py-3 font-sans text-sm tracking-[0.2em] uppercase hover:bg-foreground hover:text-background transition-all duration-500"
             >
-              Send Message
+              {t.contact.send[lang]}
             </button>
           </form>
 
-          {/* Info + Map */}
           <div className="space-y-8">
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin size={18} strokeWidth={1.2} className="text-primary mt-1 flex-shrink-0" />
                 <div>
                   <p className="font-sans text-sm text-foreground">Via Giuseppe Mazzini 11</p>
-                  <p className="font-sans text-sm text-muted-foreground">Arezzo, Italy</p>
+                  <p className="font-sans text-sm text-muted-foreground">{t.contact.addressCity[lang]}</p>
                 </div>
               </div>
               <a
@@ -107,7 +107,6 @@ const ContactSection = () => {
               </div>
             </div>
 
-            {/* Map */}
             <div className="aspect-[4/3] overflow-hidden border border-border">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2904.8!2d11.8825!3d43.4633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132b90f1a8c1234%3A0x0!2sVia+Giuseppe+Mazzini+11%2C+Arezzo!5e0!3m2!1sen!2sit!4v1700000000000"
