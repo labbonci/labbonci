@@ -5,7 +5,7 @@ export type Lang = "en" | "it";
 const translations = {
   // Navbar
   nav: {
-    about: { en: "About", it: "Chi Siamo" },
+    about: { en: "About", it: "Chi Sono" },
     services: { en: "Services", it: "Servizi" },
     collection: { en: "Collection", it: "Collezione" },
     sustainability: { en: "Sustainability", it: "Sostenibilità" },
@@ -19,24 +19,30 @@ const translations = {
     cta: { en: "Explore the Collection", it: "Scopri la Collezione" },
     scroll: { en: "Scroll", it: "Scorri" },
   },
-  // About
-  about: {
-    label: { en: "The Story", it: "La Storia" },
-    title1: { en: "Where Memory", it: "Dove la Memoria" },
-    title2: { en: "Becomes Identity", it: "Diventa Identità" },
-    p1: {
-      en: "In the heart of Arezzo, Agnese Bonci breathes new life into forgotten textiles. Each vintage garment carries a story — a whispered memory woven into its fibers — and Agnese listens.",
-      it: "Nel cuore di Arezzo, Agnese Bonci dà nuova vita a tessuti dimenticati. Ogni capo vintage porta con sé una storia — un ricordo sussurrato intrecciato nelle sue fibre — e Agnese ascolta.",
-    },
-    p2: {
-      en: "Through the art of textile collage, she transforms discarded fabrics into one-of-a-kind pieces that honor the past while embracing the present. Every stitch is intentional, every layer a conversation between what was and what could be.",
-      it: "Attraverso l'arte del collage tessile, trasforma tessuti scartati in pezzi unici che onorano il passato abbracciando il presente. Ogni punto è intenzionale, ogni strato una conversazione tra ciò che era e ciò che potrebbe essere.",
-    },
-    p3: {
-      en: "Lab. Bonci is more than a fashion label. It's a philosophy of care — a belief that beauty doesn't need to be created from nothing, but can be discovered in what already exists.",
-      it: "Lab. Bonci è più di un marchio di moda. È una filosofia di cura — la convinzione che la bellezza non debba essere creata dal nulla, ma possa essere scoperta in ciò che già esiste.",
-    },
+// About
+about: {
+  label: { en: "Welcome", it: "Benvenuti" },
+  title1: { en: "Lab. Bonci", it: "Lab. Bonci" },
+  title2: {
+    en: "Creative Recycling in the heart of Arezzo",
+    it: "Riciclo creativo nel cuore di Arezzo",
   },
+
+  p1: {
+    en: "You can find me at Via Mazzini 11, in a small workshop in the historic center of Arezzo where old fabrics are brought back to life.",
+    it: "Mi trovi in via Mazzini 11, in un piccolo laboratorio nel centro di Arezzo dove le vecchie stoffe tornano a nuova vita.",
+  },
+
+  p2: {
+    en: "My name is Agnese and my mission is to transform what is forgotten into something extraordinary.",
+    it: "Mi chiamo Agnese e la mia missione è trasformare ciò che è dimenticato in qualcosa di straordinario.",
+  },
+
+ p3: {
+   en:"I firmly believe that beauty doesn't have to come from new materials, but can be reborn. In my workshop, I specialize in creative textile recycling: selecting reclaimed fabrics and transforming them by hand into contemporary clothing and accessories.",
+   it: "Credo fermamente che la bellezza non debba necessariamente nascere da materiali nuovi, ma che possa essere rigenerata. Nel mio laboratorio mi occupo di riciclo creativo tessile: seleziono tessuti di recupero e li trasformo a mano in capi d’abbigliamento e accessori contemporanei.",
+  },
+},
   // Services
   services: {
     label: { en: "What We Do", it: "Cosa Facciamo" },
@@ -52,11 +58,11 @@ const translations = {
         },
       },
       {
-        title: { en: "Upcycling", it: "Upcycling" },
-        subtitle: { en: "Vintage Garments", it: "Capi Vintage" },
+        title: { en: "Local craftsmanship", it: "Artigianato Locale" },
+        subtitle: { en: "Km 0", it: "Km 0" },
         description: {
-          en: "Your beloved but worn garments transformed with new life through expert reworking, patching, and creative reconstruction.",
-          it: "I tuoi capi amati ma consumati trasformati con nuova vita attraverso rilavorazione esperta, rammendo e ricostruzione creativa.",
+          en: "Every piece is conceived and handmade in our Arezzo atelier. Local craft, global consciousness.",
+          it:"Tutto ciò che vedi è disegnato e cucito da me, qui ad Arezzo, con la cura e l'attenzione che solo il fatto a mano sa dare"
         },
       },
       {
@@ -82,14 +88,14 @@ const translations = {
   },
   // Sustainability
   sustainability: {
-    label: { en: "Our Promise", it: "La Nostra Promessa" },
+    label: { en: "Our Promise", it: "La mia Promessa" },
     title: { en: "Fashion with a Conscience", it: "Moda con Coscienza" },
     pillars: [
       {
         title: { en: "Slow Fashion", it: "Slow Fashion" },
         text: {
-          en: "We reject fast fashion. Every piece is crafted by hand over days, not hours — honoring the time and care each garment deserves.",
-          it: "Rifiutiamo il fast fashion. Ogni pezzo è realizzato a mano in giorni, non ore — onorando il tempo e la cura che ogni capo merita.",
+          en: "We reject fast fashion. Every piece is crafted by hand — honoring the time and care each garment deserves.",
+          it: "Rifiutiamo il fast fashion. Ogni pezzo è realizzato a mano — onorando il tempo e la cura che ogni capo merita.",
         },
       },
       {
@@ -110,11 +116,11 @@ const translations = {
   },
   // Contact
   contact: {
-    label: { en: "Get in Touch", it: "Contattaci" },
+    label: { en: "Get in Touch", it: "Contattami" },
     title: { en: "Commission a Piece", it: "Commissiona un Pezzo" },
     name: { en: "Name", it: "Nome" },
     email: { en: "Email", it: "Email" },
-    messageLabel: { en: "Tell us about your project", it: "Raccontaci del tuo progetto" },
+    messageLabel: { en: "Tell us about your project", it: "Raccontami del tuo progetto" },
     send: { en: "Send Message", it: "Invia Messaggio" },
     errorEmpty: { en: "Please fill in all fields.", it: "Per favore compila tutti i campi." },
     success: { en: "Thank you! We'll be in touch soon.", it: "Grazie! Ti contatteremo presto." },
